@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Downloaded dataset, Spark intermediates, and model binaries stay local.
+data/raw/
+data/curated/
+data/model_input/
+data/spark/
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+.DS_Store
+.ipynb_checkpoints/

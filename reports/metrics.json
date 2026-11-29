@@ -1,0 +1,1264 @@
+{
+  "generated_at": "2026-11-29 02:05:25 UTC",
+  "project_version": "0.1.0",
+  "dataset": {
+    "name": "UNSW-NB15",
+    "doi": "10.5281/zenodo.10140548",
+    "license": "CC BY 4.0"
+  },
+  "driver_memory": "2g",
+  "runtime_seconds": 127.87900658900003,
+  "versions": {
+    "python": "3.12.3",
+    "pyspark": "3.5.10",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1"
+  },
+  "ingest": {
+    "rows_read": 2540047,
+    "rows_corrupt": 0,
+    "rows": 2540047,
+    "rows_dropped": 0,
+    "attacks": 321283,
+    "benign": 2218764,
+    "attack_rate": 0.12648702957071267,
+    "min_stime": 1421927377,
+    "max_stime": 1424262068,
+    "src_ips": 43,
+    "dst_ips": 47,
+    "bytes_on_disk": 586377596,
+    "input_files": [
+      "UNSW-NB15_1.csv",
+      "UNSW-NB15_2.csv",
+      "UNSW-NB15_3.csv",
+      "UNSW-NB15_4.csv"
+    ],
+    "categories": [
+      {
+        "attack_category": "Normal",
+        "flows": 2218764
+      },
+      {
+        "attack_category": "Generic",
+        "flows": 215481
+      },
+      {
+        "attack_category": "Exploits",
+        "flows": 44525
+      },
+      {
+        "attack_category": "Fuzzers",
+        "flows": 24246
+      },
+      {
+        "attack_category": "DoS",
+        "flows": 16353
+      },
+      {
+        "attack_category": "Reconnaissance",
+        "flows": 13987
+      },
+      {
+        "attack_category": "Analysis",
+        "flows": 2677
+      },
+      {
+        "attack_category": "Backdoor",
+        "flows": 2329
+      },
+      {
+        "attack_category": "Shellcode",
+        "flows": 1511
+      },
+      {
+        "attack_category": "Worms",
+        "flows": 174
+      }
+    ],
+    "by_file": [
+      {
+        "source_file": "UNSW-NB15_1.csv",
+        "flows": 700001
+      },
+      {
+        "source_file": "UNSW-NB15_2.csv",
+        "flows": 700001
+      },
+      {
+        "source_file": "UNSW-NB15_3.csv",
+        "flows": 700001
+      },
+      {
+        "source_file": "UNSW-NB15_4.csv",
+        "flows": 440044
+      }
+    ],
+    "hourly": [
+      {
+        "event_date": "2015-01-22",
+        "hour": 11,
+        "is_attack": 0,
+        "flows": 13663
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 11,
+        "is_attack": 1,
+        "flows": 1150
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 12,
+        "is_attack": 0,
+        "flows": 84555
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 12,
+        "is_attack": 1,
+        "flows": 11734
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 13,
+        "is_attack": 0,
+        "flows": 83408
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 13,
+        "is_attack": 1,
+        "flows": 9331
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 14,
+        "is_attack": 0,
+        "flows": 79970
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 15,
+        "is_attack": 0,
+        "flows": 76523
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 16,
+        "is_attack": 0,
+        "flows": 135982
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 17,
+        "is_attack": 0,
+        "flows": 81189
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 18,
+        "is_attack": 0,
+        "flows": 79460
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 19,
+        "is_attack": 0,
+        "flows": 63252
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 20,
+        "is_attack": 0,
+        "flows": 81575
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 21,
+        "is_attack": 0,
+        "flows": 86092
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 22,
+        "is_attack": 0,
+        "flows": 79546
+      },
+      {
+        "event_date": "2015-01-22",
+        "hour": 23,
+        "is_attack": 0,
+        "flows": 85433
+      },
+      {
+        "event_date": "2015-01-23",
+        "hour": 0,
+        "is_attack": 0,
+        "flows": 34340
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 0,
+        "is_attack": 0,
+        "flows": 15590
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 0,
+        "is_attack": 1,
+        "flows": 1120
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 1,
+        "is_attack": 0,
+        "flows": 83635
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 1,
+        "is_attack": 1,
+        "flows": 20729
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 2,
+        "is_attack": 0,
+        "flows": 86334
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 2,
+        "is_attack": 1,
+        "flows": 12016
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 3,
+        "is_attack": 0,
+        "flows": 106785
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 3,
+        "is_attack": 1,
+        "flows": 31645
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 4,
+        "is_attack": 0,
+        "flows": 105255
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 4,
+        "is_attack": 1,
+        "flows": 28053
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 5,
+        "is_attack": 0,
+        "flows": 98736
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 5,
+        "is_attack": 1,
+        "flows": 40015
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 6,
+        "is_attack": 0,
+        "flows": 93088
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 6,
+        "is_attack": 1,
+        "flows": 20594
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 7,
+        "is_attack": 0,
+        "flows": 114183
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 7,
+        "is_attack": 1,
+        "flows": 35107
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 8,
+        "is_attack": 0,
+        "flows": 98824
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 8,
+        "is_attack": 1,
+        "flows": 20886
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 9,
+        "is_attack": 0,
+        "flows": 109239
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 9,
+        "is_attack": 1,
+        "flows": 30755
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 10,
+        "is_attack": 0,
+        "flows": 98937
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 10,
+        "is_attack": 1,
+        "flows": 18665
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 11,
+        "is_attack": 0,
+        "flows": 103021
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 11,
+        "is_attack": 1,
+        "flows": 29672
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 12,
+        "is_attack": 0,
+        "flows": 40149
+      },
+      {
+        "event_date": "2015-02-18",
+        "hour": 12,
+        "is_attack": 1,
+        "flows": 9811
+      }
+    ],
+    "partitioned_by": "event_date"
+  },
+  "test_quantile": 0.8,
+  "test_cutoff": 1424247757.0,
+  "val_cutoff": 1424239415.0,
+  "validation_quantile_within_train": 0.85,
+  "thresholds": {
+    "window": "60 seconds",
+    "vertical_min_ports": 20,
+    "horizontal_min_hosts": 15,
+    "brute_min_flows": 10
+  },
+  "rules_full": {
+    "flows": 2540047,
+    "per_rule": {
+      "vertical_port_scan": {
+        "tp": 1164,
+        "fp": 26195,
+        "fn": 320119,
+        "flagged_flows": 27359,
+        "positive_flows": 321283,
+        "precision": 0.04254541467158887,
+        "recall": 0.003622974138065195,
+        "f1": 0.006677336637582391
+      },
+      "horizontal_port_scan": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 321283,
+        "flagged_flows": 0,
+        "positive_flows": 321283,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "brute_force_auth": {
+        "tp": 6195,
+        "fp": 41088,
+        "fn": 315088,
+        "flagged_flows": 47283,
+        "positive_flows": 321283,
+        "precision": 0.13101960535499016,
+        "recall": 0.019282065966764503,
+        "f1": 0.033616774200550245
+      },
+      "any": {
+        "tp": 7359,
+        "fp": 66221,
+        "fn": 313924,
+        "flagged_flows": 73580,
+        "positive_flows": 321283,
+        "precision": 0.10001359064963306,
+        "recall": 0.0229050401048297,
+        "f1": 0.03727368732952949
+      }
+    },
+    "alert_counts": {
+      "vertical_port_scan": 853,
+      "brute_force_auth": 907
+    },
+    "alert_rows": 1760,
+    "reconnaissance": {
+      "flows": 13987,
+      "vertical_recall": 0.0010724243940802175,
+      "horizontal_recall": 0.0,
+      "either_scan_recall": 0.0010724243940802175
+    },
+    "auth_attack_flows": 17478,
+    "brute_force_recall_on_auth_attacks": 0.3211465842773773
+  },
+  "rules_test": {
+    "flows": 508048,
+    "per_rule": {
+      "vertical_port_scan": {
+        "tp": 71,
+        "fp": 4147,
+        "fn": 99047,
+        "flagged_flows": 4218,
+        "positive_flows": 99118,
+        "precision": 0.01683262209577999,
+        "recall": 0.000716317924090478,
+        "f1": 0.0013741580862429356
+      },
+      "horizontal_port_scan": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 99118,
+        "flagged_flows": 0,
+        "positive_flows": 99118,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "brute_force_auth": {
+        "tp": 1619,
+        "fp": 669,
+        "fn": 97499,
+        "flagged_flows": 2288,
+        "positive_flows": 99118,
+        "precision": 0.7076048951048951,
+        "recall": 0.01633406646623217,
+        "f1": 0.031931049444806035
+      },
+      "any": {
+        "tp": 1690,
+        "fp": 4816,
+        "fn": 97428,
+        "flagged_flows": 6506,
+        "positive_flows": 99118,
+        "precision": 0.2597602213341531,
+        "recall": 0.017050384390322644,
+        "f1": 0.03200030296144815
+      }
+    },
+    "alert_counts": {
+      "vertical_port_scan": 122,
+      "brute_force_auth": 92
+    },
+    "alert_rows": 214,
+    "reconnaissance": {
+      "flows": 4064,
+      "vertical_recall": 0.0012303149606299212,
+      "horizontal_recall": 0.0,
+      "either_scan_recall": 0.0012303149606299212
+    },
+    "auth_attack_flows": 4920,
+    "brute_force_recall_on_auth_attacks": 0.30914634146341463
+  },
+  "top_alerts": [
+    {
+      "alert_id": "cf37cb604d508d8a7a57d0c16f9e2f1e2b1235a1a7d0638df6785484b162aef5",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.15",
+      "dst_port": null,
+      "window_start": "2015-02-18T08:07:00",
+      "window_end": "2015-02-18T08:08:00",
+      "flow_count": 391,
+      "distinct_ports": 118,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 274,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "118 distinct destination ports on one host in 60 seconds (391 flows)"
+    },
+    {
+      "alert_id": "4ece6c8064bcf230d93125b95bd77bd034de871944853cc5eea20d04b2338d7e",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.15",
+      "dst_port": null,
+      "window_start": "2015-02-18T08:08:00",
+      "window_end": "2015-02-18T08:09:00",
+      "flow_count": 354,
+      "distinct_ports": 82,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 273,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "82 distinct destination ports on one host in 60 seconds (354 flows)"
+    },
+    {
+      "alert_id": "6d0b1081e58b93fafe190a58162cd2b9d94dc35c69ffea649103eb5042d061a4",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.15",
+      "dst_port": null,
+      "window_start": "2015-02-18T08:06:00",
+      "window_end": "2015-02-18T08:07:00",
+      "flow_count": 331,
+      "distinct_ports": 98,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 235,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "98 distinct destination ports on one host in 60 seconds (331 flows)"
+    },
+    {
+      "alert_id": "fb3608e069388a8f87287e05e0e7e8e082e466cb266cd457d6d4cee017900584",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.15",
+      "dst_port": null,
+      "window_start": "2015-02-18T08:05:00",
+      "window_end": "2015-02-18T08:06:00",
+      "flow_count": 329,
+      "distinct_ports": 57,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 275,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "57 distinct destination ports on one host in 60 seconds (329 flows)"
+    },
+    {
+      "alert_id": "c3768842765da904aeac737c6a35747cdd37f821f100742b458a915e00041ffc",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.19",
+      "dst_port": null,
+      "window_start": "2015-02-18T02:12:00",
+      "window_end": "2015-02-18T02:13:00",
+      "flow_count": 193,
+      "distinct_ports": 192,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 4,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "192 distinct destination ports on one host in 60 seconds (193 flows)"
+    },
+    {
+      "alert_id": "022cb0b9f315084f2f81c73e48cbf5c3015bded4bb3949f3c7f0723ae5f20022",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.17",
+      "dst_port": null,
+      "window_start": "2015-02-18T12:08:00",
+      "window_end": "2015-02-18T12:09:00",
+      "flow_count": 177,
+      "distinct_ports": 109,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 3,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "109 distinct destination ports on one host in 60 seconds (177 flows)"
+    },
+    {
+      "alert_id": "d758750a6882bbf98f8385b9f1ddbd6ea98e57fc19691c6d4a957a4e4f457262",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.16",
+      "dst_port": null,
+      "window_start": "2015-02-18T04:10:00",
+      "window_end": "2015-02-18T04:11:00",
+      "flow_count": 174,
+      "distinct_ports": 95,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 1,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "95 distinct destination ports on one host in 60 seconds (174 flows)"
+    },
+    {
+      "alert_id": "96fa7c54a9a379e21f862246bdb438dbcf569db9af7fa0e7e52e38c06b14f8c9",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.7",
+      "dst_ip": "149.171.126.8",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:47:00",
+      "window_end": "2015-01-22T16:48:00",
+      "flow_count": 166,
+      "distinct_ports": 21,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "21 distinct destination ports on one host in 60 seconds (166 flows)"
+    },
+    {
+      "alert_id": "2b9acdeb07ec2e9c00bc657f71433c2b324dfa1d86d764961e85705cc5b78be8",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.17",
+      "dst_port": null,
+      "window_start": "2015-02-18T12:07:00",
+      "window_end": "2015-02-18T12:08:00",
+      "flow_count": 163,
+      "distinct_ports": 88,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 2,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "88 distinct destination ports on one host in 60 seconds (163 flows)"
+    },
+    {
+      "alert_id": "638a04f7b4746b0588bc929f5eb95f5bd9b14fd380b327d0558690a186d2742f",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.2",
+      "dst_ip": "149.171.126.2",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:42:00",
+      "window_end": "2015-01-22T16:43:00",
+      "flow_count": 163,
+      "distinct_ports": 22,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "22 distinct destination ports on one host in 60 seconds (163 flows)"
+    },
+    {
+      "alert_id": "003312f5c56f692748af6da382cb1b29eaec86384275a53514a94230070792b5",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.2",
+      "dst_ip": "149.171.126.11",
+      "dst_port": null,
+      "window_start": "2015-02-18T10:06:00",
+      "window_end": "2015-02-18T10:07:00",
+      "flow_count": 161,
+      "distinct_ports": 161,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 1,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "161 distinct destination ports on one host in 60 seconds (161 flows)"
+    },
+    {
+      "alert_id": "f2ce1279437f46621d7b270b0658dcba904f923c3073a885def461b76eb6e51a",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.8",
+      "dst_ip": "149.171.126.6",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:49:00",
+      "window_end": "2015-01-22T16:50:00",
+      "flow_count": 157,
+      "distinct_ports": 22,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "22 distinct destination ports on one host in 60 seconds (157 flows)"
+    },
+    {
+      "alert_id": "3c5eb7f6162d2f7c48a7b25a2785f9ec7a0a5e817c853c5a1aa0c9e44a754fab",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.19",
+      "dst_port": null,
+      "window_start": "2015-02-18T02:13:00",
+      "window_end": "2015-02-18T02:14:00",
+      "flow_count": 156,
+      "distinct_ports": 154,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 4,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "154 distinct destination ports on one host in 60 seconds (156 flows)"
+    },
+    {
+      "alert_id": "3fc561aa7bad4db85d01f4b165a3764e17ff0e9366cd8583243e5e9a45813ded",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.16",
+      "dst_port": null,
+      "window_start": "2015-01-22T13:24:00",
+      "window_end": "2015-01-22T13:25:00",
+      "flow_count": 146,
+      "distinct_ports": 146,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 2,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "146 distinct destination ports on one host in 60 seconds (146 flows)"
+    },
+    {
+      "alert_id": "bd933651888c0a99c6824fb73aa4d0aa08ecec1b2ddf09e56900d260cab444f9",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.3",
+      "dst_ip": "149.171.126.16",
+      "dst_port": null,
+      "window_start": "2015-01-22T13:25:00",
+      "window_end": "2015-01-22T13:26:00",
+      "flow_count": 140,
+      "distinct_ports": 140,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "140 distinct destination ports on one host in 60 seconds (140 flows)"
+    },
+    {
+      "alert_id": "dc1bfce4f3eac9b1e12725e71b068b026d0741d3ee959515e41d5b56499b188a",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.17",
+      "dst_port": null,
+      "window_start": "2015-02-18T12:06:00",
+      "window_end": "2015-02-18T12:07:00",
+      "flow_count": 138,
+      "distinct_ports": 96,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 1,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "96 distinct destination ports on one host in 60 seconds (138 flows)"
+    },
+    {
+      "alert_id": "bdf4e8a68a82a438ad9f1f965d89122bb8c964a6a349b9c9c00c082961aa85ca",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.8",
+      "dst_ip": "149.171.126.0",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:47:00",
+      "window_end": "2015-01-22T16:48:00",
+      "flow_count": 137,
+      "distinct_ports": 20,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "20 distinct destination ports on one host in 60 seconds (137 flows)"
+    },
+    {
+      "alert_id": "69824883d74c1e2a99db79ef264c575fe82f48171c5f1f3fcda1c01a93f9af70",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.7",
+      "dst_ip": "149.171.126.5",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:42:00",
+      "window_end": "2015-01-22T16:43:00",
+      "flow_count": 121,
+      "distinct_ports": 20,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "20 distinct destination ports on one host in 60 seconds (121 flows)"
+    },
+    {
+      "alert_id": "54bc96949b7c729b955534e154913bd381fc27ba0365b1462023a1a5eaba1b3f",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.16",
+      "dst_port": null,
+      "window_start": "2015-02-18T04:11:00",
+      "window_end": "2015-02-18T04:12:00",
+      "flow_count": 117,
+      "distinct_ports": 83,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 1,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "83 distinct destination ports on one host in 60 seconds (117 flows)"
+    },
+    {
+      "alert_id": "10bc5adf36c8cdbad94cc1c2ba948a1e2413ec71d520b3a8f14313e7d96ccb94",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.16",
+      "dst_port": null,
+      "window_start": "2015-02-18T04:09:00",
+      "window_end": "2015-02-18T04:10:00",
+      "flow_count": 112,
+      "distinct_ports": 68,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 3,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "68 distinct destination ports on one host in 60 seconds (112 flows)"
+    },
+    {
+      "alert_id": "34c865a85a430f0022d23275e812cce409111834c4a0860e1b86acc063482be8",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.17",
+      "dst_port": null,
+      "window_start": "2015-02-18T12:09:00",
+      "window_end": "2015-02-18T12:10:00",
+      "flow_count": 112,
+      "distinct_ports": 51,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 1,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "51 distinct destination ports on one host in 60 seconds (112 flows)"
+    },
+    {
+      "alert_id": "705e1af494f491d6812298bae105f87c3ccc52f5babc3a145a5620aace3cb81e",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.9",
+      "dst_ip": "149.171.126.7",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:42:00",
+      "window_end": "2015-01-22T16:43:00",
+      "flow_count": 112,
+      "distinct_ports": 22,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "22 distinct destination ports on one host in 60 seconds (112 flows)"
+    },
+    {
+      "alert_id": "34f95926dddd54c9f50cc64efb79c93f2670b0bea6b266579ea5297d57ff3ded",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.0",
+      "dst_ip": "149.171.126.9",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:52:00",
+      "window_end": "2015-01-22T16:53:00",
+      "flow_count": 111,
+      "distinct_ports": 20,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "20 distinct destination ports on one host in 60 seconds (111 flows)"
+    },
+    {
+      "alert_id": "baf3f4fa894e9743fd356dadf623c0c528330612a0bcfbe7a318b1060645642e",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.2",
+      "dst_ip": "149.171.126.11",
+      "dst_port": null,
+      "window_start": "2015-02-18T10:08:00",
+      "window_end": "2015-02-18T10:09:00",
+      "flow_count": 110,
+      "distinct_ports": 110,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 2,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "110 distinct destination ports on one host in 60 seconds (110 flows)"
+    },
+    {
+      "alert_id": "52530e5da9ca9f3366015abaac9339c5097e5a9452f4a04577eb35bb39eaa21e",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.2",
+      "dst_ip": "149.171.126.11",
+      "dst_port": null,
+      "window_start": "2015-02-18T10:07:00",
+      "window_end": "2015-02-18T10:08:00",
+      "flow_count": 106,
+      "distinct_ports": 105,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 2,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "105 distinct destination ports on one host in 60 seconds (106 flows)"
+    },
+    {
+      "alert_id": "dc6ce5738200b84467da51c98155510e354d06486833c03d166d2e9743781d94",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.1",
+      "dst_ip": "149.171.126.16",
+      "dst_port": null,
+      "window_start": "2015-02-18T04:12:00",
+      "window_end": "2015-02-18T04:13:00",
+      "flow_count": 102,
+      "distinct_ports": 73,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 2,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "73 distinct destination ports on one host in 60 seconds (102 flows)"
+    },
+    {
+      "alert_id": "5d6e1ef9feb27151784d11a56e09c03ef7ef572f0960ab43964f435fd0ccb104",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.1",
+      "dst_ip": "149.171.126.6",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:47:00",
+      "window_end": "2015-01-22T16:48:00",
+      "flow_count": 95,
+      "distinct_ports": 22,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "22 distinct destination ports on one host in 60 seconds (95 flows)"
+    },
+    {
+      "alert_id": "ed1492e0587a3662865014ba127bb586da1ccdaca28eab23abac9eee47cf51ed",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "medium",
+      "src_ip": "59.166.0.2",
+      "dst_ip": "149.171.126.3",
+      "dst_port": null,
+      "window_start": "2015-01-22T16:52:00",
+      "window_end": "2015-01-22T16:53:00",
+      "flow_count": 87,
+      "distinct_ports": 20,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 0,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "20 distinct destination ports on one host in 60 seconds (87 flows)"
+    },
+    {
+      "alert_id": "24d5435785bda6b6cf5edd8c0e952b6dbd784f08517cdfa922aa77c381ed17f2",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.2",
+      "dst_ip": "149.171.126.18",
+      "dst_port": null,
+      "window_start": "2015-02-18T06:09:00",
+      "window_end": "2015-02-18T06:10:00",
+      "flow_count": 84,
+      "distinct_ports": 84,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 1,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "84 distinct destination ports on one host in 60 seconds (84 flows)"
+    },
+    {
+      "alert_id": "5201fb12425c26afc3c26fae10d3750fd99d76184218d5536947b3d4452efde4",
+      "rule_id": "vertical_port_scan",
+      "rule_name": "Vertical port scan",
+      "severity": "high",
+      "src_ip": "175.45.176.2",
+      "dst_ip": "149.171.126.18",
+      "dst_port": null,
+      "window_start": "2015-02-18T06:08:00",
+      "window_end": "2015-02-18T06:09:00",
+      "flow_count": 80,
+      "distinct_ports": 80,
+      "distinct_dst_ips": 1,
+      "labeled_attack_flows": 2,
+      "mitre_id": "T1046",
+      "mitre_name": "Network Service Discovery",
+      "evidence": "80 distinct destination ports on one host in 60 seconds (80 flows)"
+    }
+  ],
+  "sampling": {
+    "max_train_rows": 400000,
+    "max_val_rows": 150000,
+    "train_sampled": true,
+    "train_rows_before_sample": 1727191,
+    "train_rows_after_sample": 400307,
+    "val_sampled": true,
+    "val_rows_before_sample": 304808,
+    "val_rows_after_sample": 150047,
+    "test_sampled": false,
+    "test_rows": 508048,
+    "seed": 42
+  },
+  "model": {
+    "algorithm": "HistGradientBoostingClassifier",
+    "positive_class": "attack (label = 1)",
+    "features": [
+      "dur",
+      "sbytes",
+      "dbytes",
+      "sloss",
+      "dloss",
+      "spkts",
+      "dpkts",
+      "sload",
+      "dload",
+      "smean",
+      "dmean",
+      "sjit",
+      "djit",
+      "sinpkt",
+      "dinpkt",
+      "tcprtt",
+      "synack",
+      "ackdat",
+      "swin",
+      "dwin",
+      "trans_depth",
+      "res_bdy_len",
+      "is_sm_ips_ports",
+      "byte_ratio",
+      "pkt_ratio",
+      "log_sbytes",
+      "log_dbytes",
+      "log_dur",
+      "is_auth_port",
+      "is_auth_service",
+      "dst_port",
+      "proto_group",
+      "service_group",
+      "state_group"
+    ],
+    "excluded_note": "Identifiers, labels, source and destination TTL, and UNSW-NB15 ct_* aggregates are not features. Categorical levels are fit on the fitting slice only.",
+    "fit_rows": 400307,
+    "val_rows": 150047,
+    "test_rows": 508048,
+    "fit_attack_rate": 0.09246153577129552,
+    "val_attack_rate": 0.2070817810419402,
+    "test_attack_rate": 0.19509573898529273,
+    "n_iter": 186,
+    "threshold_source": "validation F1, threshold frozen before test scoring",
+    "validation_f1": 0.9723490987672511,
+    "threshold": 0.9302227825309346,
+    "precision": 0.9891645221450078,
+    "recall": 0.9578583102968179,
+    "f1": 0.9732597296757031,
+    "roc_auc": 0.9995245013554211,
+    "average_precision": 0.9981056938059678,
+    "confusion_matrix": [
+      [
+        407890,
+        1040
+      ],
+      [
+        4177,
+        94941
+      ]
+    ],
+    "tp": 94941,
+    "fp": 1040,
+    "tn": 407890,
+    "fn": 4177,
+    "precision_at_0_5": 0.917007874015748,
+    "recall_at_0_5": 0.9987186989245143,
+    "f1_at_0_5": 0.9561206946510326,
+    "examples": [
+      {
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 53,
+        "stime": 1424261476,
+        "event_time_utc": "2015-02-18 12:11:16 UTC",
+        "attack_category": "Exploits",
+        "is_attack": 1,
+        "score": 0.999987149133048
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424254640,
+        "event_time_utc": "2015-02-18 10:17:20 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.15",
+        "dst_port": 53,
+        "stime": 1424247947,
+        "event_time_utc": "2015-02-18 08:25:47 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      },
+      {
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.14",
+        "dst_port": 53,
+        "stime": 1424252944,
+        "event_time_utc": "2015-02-18 09:49:04 UTC",
+        "attack_category": "Generic",
+        "is_attack": 1,
+        "score": 0.9999799360216737
+      }
+    ],
+    "isolation_forest": {
+      "algorithm": "IsolationForest",
+      "status": "fit",
+      "fit_rows": 80000,
+      "fit_population": "benign fitting flows only",
+      "sampled": true,
+      "threshold_source": "validation F1 on the negated decision function",
+      "validation_f1": 0.8274884677374534,
+      "threshold": -0.06703761287775034,
+      "precision": 0.7270181596215474,
+      "recall": 0.9613087431142678,
+      "f1": 0.8279070979850377,
+      "roc_auc": 0.9346775475547902,
+      "average_precision": 0.6312504875219233,
+      "confusion_matrix": [
+        [
+          373153,
+          35777
+        ],
+        [
+          3835,
+          95283
+        ]
+      ],
+      "tp": 95283,
+      "fp": 35777,
+      "tn": 373153,
+      "fn": 3835
+    }
+  },
+  "limitations": "Rule thresholds are round operational cutoffs. They were not searched against labels. This capture has only a few dozen addresses, so a horizontal scan of 15 destinations inside 60 seconds may never occur; a zero count is a result, not a missing rule. Flow-level rule recall against every attack label stays low because most labeled attacks are not scans or password guessing. The gradient boosting threshold was chosen on a later slice of the training period and then frozen. Source and destination TTL were left out of the model: the traffic generator often stamps attack flows with a distinctive TTL. Author-computed ct_* counts were left out as well. The published UNSW-NB15 train/test files were not used; those files are rebalanced and have no addresses. Metrics are for this single-machine local-Spark run. They are not a detection rate for a spacecraft, a ground station, or any other operational network."
+}
