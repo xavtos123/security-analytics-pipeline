@@ -100,6 +100,43 @@ def _quantile(frame: DataFrame, column: str, q: float) -> float:
     return float(value)
 
 
+def split_flows(
+    flows: DataFrame,
+    test_fraction: float,
+    validation_quantile: float,
+) -> tuple[DataFrame, DataFrame, DataFrame, float, float]:
+    """Split ``flows`` into fit, validation, and test by the ``stime`` quantile.
+
+    Test is every flow at or above the ``1 - test_fraction`` quantile. Validation
+    is the latest slice of what remains, from ``validation_quantile`` upward.
+    Both cutoffs are fixed before any row is sampled for training.
+    """
+    test_cutoff = _quantile(flows, "stime", 1 - test_fraction)
+    train_flows = flows.filter(F.col("stime") < F.lit(test_cutoff))
+    val_cutoff = _quantile(train_flows, "stime", validation_quantile)
+    fit_flows = train_flows.filter(F.col("stime") < F.lit(val_cutoff))
+    val_flows = train_flows.filter(F.col("stime") >= F.lit(val_cutoff))
+    test_flows = flows.filter(F.col("stime") >= F.lit(test_cutoff))
+    return fit_flows, val_flows, test_flows, test_cutoff, val_cutoff
+
+
+def assert_time_slices_do_not_overlap(
+    fit_pdf: pd.DataFrame,
+    val_pdf: pd.DataFrame,
+    test_pdf: pd.DataFrame,
+) -> None:
+    """Raise when fit or test is empty, or when an earlier slice reaches a later one."""
+    if fit_pdf.empty or test_pdf.empty:
+        raise RuntimeError(
+            "time split produced an empty fit or test slice; "
+            f"fit={len(fit_pdf)} val={len(val_pdf)} test={len(test_pdf)}"
+        )
+    if float(fit_pdf["stime"].max()) >= float(test_pdf["stime"].min()):
+        raise RuntimeError("fitting flows overlap the test slice")
+    if not val_pdf.empty and float(fit_pdf["stime"].max()) >= float(val_pdf["stime"].min()):
+        raise RuntimeError("fitting flows overlap the validation slice")
+
+
 def _stratified_cap(frame: DataFrame, limit: int | None, seed: int) -> tuple[DataFrame, int, bool]:
     counts = {
         int(row["is_attack"]): int(row["count"])
@@ -167,12 +204,9 @@ def run(config: Config, stop_spark: bool = True) -> dict:
             "is_attack", F.col("is_attack").cast("int")
         )
         flows = flows.withColumn("flow_id", F.monotonically_increasing_id())
-        test_cutoff = _quantile(flows, "stime", 1 - config.test_fraction)
-        train_flows = flows.filter(F.col("stime") < F.lit(test_cutoff))
-        val_cutoff = _quantile(train_flows, "stime", config.validation_quantile)
-        fit_flows = train_flows.filter(F.col("stime") < F.lit(val_cutoff))
-        val_flows = train_flows.filter(F.col("stime") >= F.lit(val_cutoff))
-        test_flows = flows.filter(F.col("stime") >= F.lit(test_cutoff))
+        fit_flows, val_flows, test_flows, test_cutoff, val_cutoff = split_flows(
+            flows, config.test_fraction, config.validation_quantile
+        )
 
         windowed = with_window(flows, config.thresholds.window).persist(
             StorageLevel.MEMORY_AND_DISK
@@ -211,15 +245,7 @@ def run(config: Config, stop_spark: bool = True) -> dict:
     fit_pdf = pd.read_parquet(fit_path)
     val_pdf = pd.read_parquet(val_path)
     test_pdf = pd.read_parquet(test_path)
-    if fit_pdf.empty or test_pdf.empty:
-        raise RuntimeError(
-            "time split produced an empty fit or test slice; "
-            f"fit={len(fit_pdf)} val={len(val_pdf)} test={len(test_pdf)}"
-        )
-    if float(fit_pdf["stime"].max()) >= float(test_pdf["stime"].min()):
-        raise RuntimeError("fitting flows overlap the test slice")
-    if not val_pdf.empty and float(fit_pdf["stime"].max()) >= float(val_pdf["stime"].min()):
-        raise RuntimeError("fitting flows overlap the validation slice")
+    assert_time_slices_do_not_overlap(fit_pdf, val_pdf, test_pdf)
 
     logger.info(
         "training on %s flows, validating on %s, testing on %s",

@@ -52,7 +52,7 @@ Java 17 or newer and Python 3.11 or newer. This run used Python 3.12.3, OpenJDK 
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-make test          # fixture only, no download
+make test          # fixture only, no download; prints coverage
 make download      # Zenodo, about 560 MB, checksummed
 make run           # ingest, rules, models, reports/
 ```
@@ -63,7 +63,7 @@ make run           # ingest, rules, models, reports/
 - `data/curated/alerts/` rule alerts (not committed)
 - `reports/summary.md`, `reports/summary.html`, `reports/metrics.json`, and `reports/figures/`
 
-Useful flags: `--max-train-rows`, `--window`, `--vertical-min-ports`, `--horizontal-min-hosts`, `--brute-min-flows`, `--driver-memory`. Defaults are the values used for the results below.
+Useful flags: `--input`, `--max-train-rows`, `--window`, `--vertical-min-ports`, `--horizontal-min-hosts`, `--brute-min-flows`, `--driver-memory`. Defaults are the values used for the results below. `--input` reads a headerless CSV instead of the four files in `data/raw` (repeat it for more than one file).
 
 Tests never download the CSVs. They use `tests/fixtures/unsw_nb15_sample.csv`, a headerless stand-in with crafted scan and authentication bursts plus one short row and one over-wide row.
 
@@ -155,17 +155,20 @@ Other dataset handling that affects interpretation:
 
 ## Tests and CI
 
-`make test` runs pytest. `make lint` runs Ruff. GitHub Actions (`.github/workflows/ci.yml`) installs Java 21 and Python 3.12 and runs both on the fixture only.
+`make test` runs pytest with a coverage report. `make lint` runs Ruff. GitHub Actions (`.github/workflows/ci.yml`) installs Java 21 and Python 3.12 and runs both. The job does not download UNSW-NB15. Tests read `tests/fixtures/unsw_nb15_sample.csv`, or smaller headerless files the test writes itself. `python -m groundline run --input tests/fixtures/unsw_nb15_sample.csv` is the offline end-to-end check.
 
-Coverage that is asserted, not implied:
+This run collected 72 tests. Line coverage of `groundline` was 98.78% (the coverage table rounds that to 99%). CI fails if coverage drops below 90%.
 
-- Curated schema, types, and an `event_date` partition
-- Category cleanup, non-finite durations, auth-port flags, and a byte-ratio check
-- Corrupt and illegal-label rows dropped
-- Each rule fires on its crafted source and does not fire on the benign near-miss
-- Model feature list excludes addresses, labels, `ct_*` counts, and TTL
-- Train, validation, and test come from a time split with no overlap, and both models return finite precision, recall, F1, and ROC-AUC
-- The report writer emits Markdown, HTML, and figures from a metrics payload
+What the tests check:
+
+- Ingest of short rows, over-wide rows, blank identities, bad timestamps, and illegal labels, with the fixture's hand-counted totals (162 kept flows, 2 corrupt, 3 dropped) and a UTC `event_date` partition
+- Category cleanup, non-finite and blank numerics, auth-port and auth-service flags, and byte, packet, and log features checked against the formulas
+- The model matrix is exactly `MODEL_FEATURES`. Addresses, the source port, labels, the attack category, TTL, and `ct_*` counts stay out, including when those columns are the only ones that separate the classes
+- Each rule below, at, and above its default threshold, the high-severity multiple, the epoch-aligned window boundary, and a hand-computed confusion matrix for `score_rules`
+- The time split puts every flow in one slice, fit and test do not share a `stime`, and the decision threshold does not move when the test labels are flipped
+- Precision, recall, and F1 against hand-computed counts, plus property checks (Hypothesis) over `prf_from_counts`, the validation threshold grid, and the MD5 helper
+- The report writer: Markdown, escaped HTML, metrics JSON, and figures, including an empty chart and a skipped isolation forest
+- The download command's checksum skip, match, and mismatch paths, using a stand-in for curl so the test stays offline
 
 ## Layout
 

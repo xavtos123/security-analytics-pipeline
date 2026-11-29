@@ -10,4 +10,4 @@ COPY src ./src
 COPY tests ./tests
 RUN pip install --no-cache-dir -e ".[dev]"
 
-CMD ["pytest", "-q"]
+CMD ["pytest", "-q", "--cov=groundline", "--cov-report=term-missing"]

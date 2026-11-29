@@ -44,6 +44,18 @@ def test_model_pipeline_end_to_end(tmp_path: Path):
     assert forest["roc_auc"] is None or 0.0 <= forest["roc_auc"] <= 1.0
     assert "ct_srv_src" not in model["features"]
     assert "src_ip" not in model["features"]
+    assert "sttl" not in model["features"]
+    assert "dttl" not in model["features"]
+
+    fit_pdf = pd.read_parquet(config.model_dir / "fit")
+    val_pdf = pd.read_parquet(config.model_dir / "val")
+    test_pdf = pd.read_parquet(config.model_dir / "test")
+    assert float(fit_pdf["stime"].max()) < float(test_pdf["stime"].min())
+    assert not val_pdf.empty
+    assert float(fit_pdf["stime"].max()) < float(val_pdf["stime"].min())
+    assert float(val_pdf["stime"].max()) < float(test_pdf["stime"].min())
+    assert len(fit_pdf) + len(val_pdf) + len(test_pdf) == payload["ingest"]["rows"]
+    assert model["threshold_source"].startswith("validation")
 
     assert payload["rules_full"]["alert_counts"]["vertical_port_scan"] >= 1
     assert payload["rules_full"]["alert_counts"]["horizontal_port_scan"] >= 1

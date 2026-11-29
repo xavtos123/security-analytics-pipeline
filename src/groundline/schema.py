@@ -169,11 +169,15 @@ MODEL_CATEGORICAL: list[str] = ["proto_group", "service_group", "state_group"]
 
 MODEL_FEATURES: list[str] = MODEL_NUMERIC + MODEL_CATEGORICAL
 
+# Names that must not enter the model matrix. TTL is listed because this
+# capture's traffic generator often stamps attacks with a distinctive value.
 LEAKAGE_COLUMNS: frozenset[str] = frozenset(
     {
         "src_ip",
         "dst_ip",
         "src_port",
+        "sttl",
+        "dttl",
         "label",
         "is_attack",
         "attack_category",
