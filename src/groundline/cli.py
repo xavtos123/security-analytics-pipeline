@@ -24,11 +24,23 @@ def _config_from_args(args: argparse.Namespace) -> Config:
         horizontal_min_hosts=args.horizontal_min_hosts,
         brute_min_flows=args.brute_min_flows,
     )
+    if args.inputs:
+        config.input_paths = [Path(path) for path in args.inputs]
     return config
 
 
 def _add_run_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--root", default=".", help="Project root used for data/ and reports/")
+    parser.add_argument(
+        "--input",
+        action="append",
+        dest="inputs",
+        default=None,
+        help=(
+            "Headerless CSV to ingest. Repeat to pass more than one file. "
+            "Defaults to the four UNSW-NB15 files in data/raw."
+        ),
+    )
     parser.add_argument("--driver-memory", default="2g")
     parser.add_argument("--max-train-rows", type=int, default=400_000)
     parser.add_argument("--max-val-rows", type=int, default=150_000)

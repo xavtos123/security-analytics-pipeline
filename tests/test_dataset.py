@@ -17,7 +17,10 @@ def test_manifest_is_pinned():
     for spec in FILES:
         assert len(str(spec["md5"])) == 32
         assert int(spec["bytes"]) > 1_000_000
-        assert str(spec["name"]) in file_url(str(spec["name"]))
+        assert file_url(str(spec["name"])) == (
+            "https://zenodo.org/records/10140548/files/"
+            f"{spec['name']}?download=1"
+        )
 
 
 def test_md5_skip(tmp_path: Path):
@@ -27,10 +30,14 @@ def test_md5_skip(tmp_path: Path):
     assert not needs_download(path, digest)
     assert needs_download(path, "0" * 32)
     assert needs_download(tmp_path / "missing.csv", digest)
+    empty = tmp_path / "empty.csv"
+    empty.write_bytes(b"")
+    assert needs_download(empty, digest)
 
 
 def test_model_features_exclude_identifiers_and_author_counts():
     assert set(MODEL_FEATURES).isdisjoint(LEAKAGE_COLUMNS)
+    assert {"sttl", "dttl", "src_ip", "src_port", "ct_srv_src"} <= LEAKAGE_COLUMNS
     assert "ct_srv_src" not in MODEL_FEATURES
     assert "sttl" not in MODEL_FEATURES
     assert "dttl" not in MODEL_FEATURES

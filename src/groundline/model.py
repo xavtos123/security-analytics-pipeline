@@ -194,10 +194,12 @@ def train_and_evaluate(
 
     held_out = _binary_metrics(y_test, test_proba, threshold)
     at_half = _binary_metrics(y_test, test_proba, 0.5)
-    fpr, tpr, _ = roc_curve(y_test, test_proba) if len(np.unique(y_test)) > 1 else ([], [])
-    pr_precision, pr_recall, _ = (
-        precision_recall_curve(y_test, test_proba) if len(np.unique(y_test)) > 1 else ([], [], [])
-    )
+    if len(np.unique(y_test)) > 1:
+        fpr, tpr, _ = roc_curve(y_test, test_proba)
+        pr_precision, pr_recall, _ = precision_recall_curve(y_test, test_proba)
+    else:
+        fpr, tpr = [], []
+        pr_precision, pr_recall = [], []
 
     forest = _isolation_forest(
         x_fit_m,
@@ -292,7 +294,10 @@ def _isolation_forest(
         val_f1 = None
         threshold_source = "median benign anomaly score because validation lacked both classes"
     held_out = _binary_metrics(y_test, test_scores, threshold)
-    fpr, tpr, _ = roc_curve(y_test, test_scores) if len(np.unique(y_test)) > 1 else ([], [])
+    if len(np.unique(y_test)) > 1:
+        fpr, tpr, _ = roc_curve(y_test, test_scores)
+    else:
+        fpr, tpr = [], []
     return {
         "algorithm": "IsolationForest",
         "status": "fit",

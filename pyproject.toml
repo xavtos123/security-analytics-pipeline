@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100", "ruff>=0.6"]
 
 [project.scripts]
 groundline = "groundline.cli:main"
@@ -32,6 +32,16 @@ where = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
 pythonpath = [".", "src"]
+
+[tool.coverage.run]
+source = ["groundline"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+
+[tool.hypothesis]
+derandomize = true
 
 [tool.ruff]
 line-length = 100

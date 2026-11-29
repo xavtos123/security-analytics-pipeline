@@ -13,7 +13,7 @@ run:
 	$(PYTHON) -m groundline run
 
 test:
-	$(PYTHON) -m pytest -q
+	$(PYTHON) -m pytest -q --cov=groundline --cov-report=term-missing
 
 lint:
 	$(PYTHON) -m ruff check src tests
